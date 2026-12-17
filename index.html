@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv portfolio</title>
+<meta name="claude:search" content="A minimal personal portfolio for an AI-native operator working across product, go-to-market and strategy. It opens with a large typographic introduction, then a two-column grid of large project tiles with tags, years and illustrated monochrome art that open case details, an about section with education, skills and leadership, and a short footer. Off-white and near-black with one teal link colour and a dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: quiet editorial portfolio after the reference. Off-white, ink, grey; one teal for links. Libre Franklin throughout. Narrow left column for words, wide grid for work. */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#1b1b1b);--ink:light-dark(#1a1a1a,#f2f2f2);--grey:light-dark(#6e6e6e,#a3a3a3);--line:light-dark(#e6e6e6,#2f2f2f);--acc:light-dark(#0b7f73,#43c7b5);--tileD:#141414;--tileL:light-dark(#ececec,#2a2a2a);--tileLink:light-dark(#1a1a1a,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.col{max-width:1120px;margin:0 auto;padding-inline:max(16px,5vw)}
+.wide{max-width:1400px;margin:0 auto;padding-inline:max(16px,3vw)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0}
+.eyebrow span{color:var(--grey)}
+.go{font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.go::after{content:"→";transition:transform .2s}
+.go:hover::after{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
+header .me{font-weight:700;font-size:18px}
+header nav{display:flex;align-items:center;gap:4px}
+header nav a{font-size:15px;font-weight:600;color:var(--grey);padding:10px 12px}
+header nav a.on,header nav a:hover{color:var(--ink)}
+#theme{width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:50%;margin-left:8px}
+#theme:hover{background:var(--line)}
+#theme .sun{display:none}
+:root[data-theme=dark] #theme .sun{display:block}:root[data-theme=dark] #theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #theme .sun{display:block}:root:not([data-theme=light]) #theme .moon{display:none}}
+</style>
+<header class="col">
+  <a class="me" href="#top">dhruv</a>
+  <nav aria-label="Main">
+    <a class="on" href="#work">My work</a><a href="#about">About me</a>
+    <button id="theme" type="button" aria-label="Switch light or dark mode">
+      <svg class="moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+    </button>
+  </nav>
+</header>
+
+<style>
+#top{padding-block:clamp(48px,9vw,120px) clamp(40px,6vw,80px)}
+.intro{position:relative;max-width:820px}
+.intro h1{font-size:clamp(30px,4.2vw,46px);line-height:1.22;font-weight:600;letter-spacing:-.012em;margin:22px 0 0;transition:color .3s}
+#like{color:var(--ink);border:0;border-bottom:3px solid currentColor;cursor:pointer;background:none;font:inherit;padding:0;letter-spacing:inherit}
+.intro.crowd h1{color:color-mix(in srgb,var(--ink) 28%,var(--bg))}
+.intro.crowd #like{color:var(--ink)}
+.cur{position:absolute;left:0;top:0;pointer-events:none;display:flex;align-items:flex-start;gap:0;opacity:0;transform:translate(var(--fx),var(--fy)) scale(.6);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.cur svg{width:16px;height:16px;flex:none;color:var(--acc)}
+.cur b{background:var(--acc);color:#fff;font-size:14px;font-weight:700;padding:3px 8px;border-radius:3px;margin:12px 0 0 -2px;white-space:nowrap}
+:root[data-theme=dark] .cur b{color:#0b1a18}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cur b{color:#0b1a18}}
+.intro.crowd .cur{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.bio{max-width:820px;margin:40px 0 0;color:var(--grey);font-size:16.5px;line-height:1.75}
+.bio p{margin:0}
+.bio em{font-style:normal;color:var(--ink)}
+.bio a{color:var(--acc)}
+.bio a:hover{text-decoration:underline}
+#top .go{margin-top:44px}
+</style>
+<section id="top" class="col">
+  <div class="intro" id="intro">
+    <p class="eyebrow">AI-native operator <span>&amp; product, GTM, strategy</span></p>
+    <h1>Hi, I’m Dhruv. I take slow, manual work and rebuild it with AI agents, sharp prompts and clear product calls, <button id="like" type="button" aria-describedby="likeNote">like this one.</button></h1>
+    <p id="likeNote" hidden>Shows the people this work brings together.</p>
+    <div id="crowd" aria-hidden="true"></div>
+  </div>
+  <div class="bio">
+    <p>I’m currently <em>owning product for a pre-launch CA marketplace</em>, reporting to the founder at <a href="#case-audit">Rungta Ventures</a>.</p>
+    <p>Previously <em>built agent workflows for enterprise clients</em> as an AI engineer intern at <a href="#case-agents">100x.bot</a> (YC),</p>
+    <p>and refined system prompts for <em>accuracy and safety</em> as a prompt engineer at <a href="#case-prompts">Soul AI</a>.</p>
+    <p>Chemical engineer by training, <em>BITS Pilani Goa</em>, class of 2026.</p>
+  </div>
+  <a class="go" href="#about">About me</a>
+</section>
+
+<style>
+#work{padding-bottom:clamp(48px,7vw,96px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:block;aspect-ratio:676/560;overflow:hidden;color:#fff;background:var(--tileD);text-align:left;border:0;padding:0;font:inherit;cursor:pointer;width:100%}
+.tile.l{background:var(--tileL);color:var(--tileLink)}
+.tile .art{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art,.tile:focus-visible .art{transform:scale(1.035)}
+.tile .top{position:absolute;left:clamp(22px,4.5%,64px);right:clamp(22px,4.5%,64px);top:clamp(22px,8%,64px);display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.tile .mark{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.02em}
+.tile .mark i{width:22px;height:22px;display:grid;place-items:center;border:2px solid currentColor;font-style:normal;font-size:12px;font-weight:800}
+.tile .yr{font-size:14px;letter-spacing:.08em}
+.tile .bot{position:absolute;left:clamp(22px,4.5%,64px);right:clamp(22px,4.5%,64px);bottom:clamp(22px,7%,56px)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;background:#fff;color:#1a1a1a}
+.tile.l .tag,.dh.l .tag{background:#1a1a1a;color:#fff}
+.tile h3{font-size:clamp(20px,2.3vw,30px);line-height:1.22;font-weight:600;margin:14px 0 14px;max-width:24ch}
+.tile .go{min-height:0}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:auto;min-height:520px}.tile .art{top:56px;height:auto}}
+</style>
+<section id="work" class="wide" aria-label="My work">
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#about{border-top:1px solid var(--line);padding-block:clamp(56px,8vw,112px)}
+#about h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:18px 0 0;max-width:820px}
+.facts{margin-top:clamp(36px,5vw,64px);display:grid;gap:0}
+.fact{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding-block:28px;border-top:1px solid var(--line)}
+.fact>h3{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:4px 0 0}
+.fact p{margin:0}
+.fact b{font-weight:600}
+.dim{color:var(--grey)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px}
+.steps a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.steps a:hover{text-decoration-color:var(--acc)}
+.skills{display:grid;gap:14px}
+.skills p span{color:var(--grey)}
+.lead{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(max-width:700px){.fact{grid-template-columns:minmax(0,1fr);gap:10px}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="about" class="col">
+  <p class="eyebrow">About me</p>
+  <h2>Chemical engineer by degree. AI product and engineering by practice, from prompts, to agents, to owning a roadmap.</h2>
+  <div class="facts">
+    <div class="fact"><h3>Experience</h3>
+      <ol class="steps">
+        <li><span class="dim">2026 to now</span><div><b>AI Product Manager, Rungta Ventures.</b> <span class="dim">Pre-launch CA marketplace. India.</span> <a href="#case-audit">Case</a></div></li>
+        <li><span class="dim">Jul–Dec 2025</span><div><b>AI Engineer Intern, 100x.bot.</b> <span class="dim">Backed by Y Combinator. Remote / hybrid.</span> <a href="#case-agents">Case</a></div></li>
+        <li><span class="dim">Feb–May 2025</span><div><b>Prompt Engineer, Soul AI.</b> <span class="dim">Remote / hybrid.</span> <a href="#case-prompts">Case</a></div></li>
+      </ol>
+    </div>
+    <div class="fact"><h3>Education</h3>
+      <p><b>Birla Institute of Technology and Science (BITS), Pilani, Goa.</b><br><span class="dim">B.E. (Hons.) in Chemical Engineering, 2022–2026</span></p>
+    </div>
+    <div class="fact"><h3>Skills</h3>
+      <div class="skills">
+        <p><b>Strategy and ops.</b> <span>Market research, GTM, funnel and ROI analysis, KPI design, roadmapping, PRDs, stakeholder management.</span></p>
+        <p><b>AI and tools.</b> <span>LLM APIs, agentic workflows, model evaluation, SQL, Python, Excel, Google Ads, Tag Manager, Git.</span></p>
+      </div>
+    </div>
+    <div class="fact"><h3>Leadership</h3>
+      <ul class="lead">
+        <li><b>Special Events Coordinator, Dept. of Arts.</b> <span class="dim">Led 120+ students across large-scale cultural events and cut vendor costs by about 15% with budget tracking (2024–25).</span></li>
+        <li><b>National Cadet Corps.</b> <span class="dim">‘A’ Certificate holder.</span></li>
+        <li><b>National Means-cum-Merit Scholarship.</b> <span class="dim">2020.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .col{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-block:32px 48px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;color:var(--grey);font-size:15px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.links a:hover{color:var(--ink)}
+.links svg{width:20px;height:20px}
+.links button{font:inherit;font-size:14px;font-weight:600;color:var(--acc);background:none;border:0;cursor:pointer;min-height:44px;padding:0 4px}
+.sig{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0}
+.sig a{color:var(--acc)}
+</style>
+<footer>
+  <div class="col">
+    <div class="links">
+      <a href="https://www.linkedin.com/in/dhruv-bitspilani" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13c0-2 1.2-3 2.7-3S16 11 16 13v4" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></a>
+      <a href="mailto:djdhruv05082003@gmail.com">djdhruv05082003@gmail.com</a>
+      <button id="copy" type="button">Copy</button>
+      <a href="tel:+919871207545">+91 98712 07545</a>
+    </div>
+    <p class="sig">Open to product and AI roles | <a href="mailto:djdhruv05082003@gmail.com">Say hello →</a></p>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,10,.55)}
+.dh{position:relative;padding:clamp(24px,4vw,44px);color:#fff;background:var(--tileD)}
+.dh.l{background:var(--tileL);color:var(--tileLink)}
+.dh h2{font-size:clamp(24px,3vw,34px);line-height:1.2;font-weight:600;margin:14px 0 8px;padding-right:40px}
+.dh p{margin:0;opacity:.8;font-size:15px}
+#x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer;border-radius:50%}
+#x:hover{background:rgba(127,127,127,.2)}
+.db{padding:clamp(24px,4vw,44px)}
+.db ul{margin:0;padding:0;list-style:none;display:grid;gap:18px}
+.db li{border-top:1px solid var(--line);padding-top:16px}
+.db li b{display:block;font-weight:600;margin-bottom:2px}
+.db li span{color:var(--grey)}
+.db .nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.db .nav button{font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--ink);min-height:44px;padding:0 18px;cursor:pointer}
+.db .nav button:hover{border-color:var(--ink)}
+</style>
+<dialog id="case" aria-labelledby="caseTitle">
+  <div class="dh" id="caseHead"></div>
+  <div class="db" id="caseBody"></div>
+</dialog>
+
+<script>
+{
+/* ---------- tile art, monochrome ---------- */
+const dots=(c)=>`<defs><pattern id="dp${c}" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="currentColor" opacity=".22"/></pattern></defs><rect width="680" height="560" fill="url(#dp${c})"/>`;
+const ART={
+audit:`<g transform="translate(300 70)">
+  ${[0,1,2,3,4].map(i=>`<g transform="translate(${i*10} ${i*62})" opacity="${1-i*.13}"><rect width="330" height="50" rx="8" fill="#2a2a2a"/><rect x="16" y="15" width="20" height="20" rx="4" fill="${i<2?'#f2f2f2':'#8a8a8a'}"/><rect x="50" y="17" width="${150-i*14}" height="7" rx="3.5" fill="#cfcfcf"/><rect x="50" y="30" width="${90+i*10}" height="6" rx="3" fill="#6a6a6a"/><text x="300" y="31" text-anchor="end" font-size="13" font-weight="700" fill="#bdbdbd" font-family="Libre Franklin,sans-serif">P${i+1}</text></g>`).join('')}
+  <g transform="translate(-240 200)"><text font-size="96" font-weight="700" fill="#f2f2f2" font-family="Libre Franklin,sans-serif">14</text><text y="30" font-size="16" fill="#9a9a9a" font-family="Libre Franklin,sans-serif">confirmed defects</text></g>
+</g>`,
+agents:`${dots('a')}<g font-family="Libre Franklin,sans-serif" font-size="14" font-weight="600">
+  <path d="M150 150H300M380 150H470V250M470 250V330H560M470 250H380V330" stroke="currentColor" stroke-width="2" fill="none" opacity=".45" stroke-dasharray="5 6"/>
+  ${[[80,130,'Trigger'],[300,130,'Agent'],[430,230,'Decide'],[560,310,'CRM'],[300,310,'Report']].map(([x,y,t],i)=>`<g transform="translate(${x} ${y})"><rect width="${t.length*9+44}" height="42" rx="21" fill="${i==1?'#1a1a1a':'#fff'}" stroke="#1a1a1a" stroke-opacity=".15"/><circle cx="21" cy="21" r="6" fill="${i==1?'#fff':'#1a1a1a'}"/><text x="36" y="26" fill="${i==1?'#fff':'#1a1a1a'}">${t}</text></g>`).join('')}
+</g>`,
+gtm:`<g font-family="Libre Franklin,sans-serif" font-size="14" font-weight="600">
+  ${['crm for ca firms','gst filing app','tax ai','invoice bot','audit software'].map((k,i)=>`<g transform="translate(${60+i%2*24} ${90+i*46})"><rect width="${k.length*8+30}" height="32" rx="16" fill="#2a2a2a"/><text x="15" y="21" fill="#cfcfcf">${k}</text></g>`).join('')}
+  <path d="M260 180C330 180 330 150 400 150M260 240H400M260 300C330 300 330 330 400 330" stroke="#5a5a5a" stroke-width="2" fill="none"/>
+  ${[[400,128,'Campaign'],[400,218,'Ad group'],[400,308,'Ad group']].map(([x,y,t],i)=>`<g transform="translate(${x} ${y})"><rect width="200" height="46" rx="6" fill="${i==0?'#f2f2f2':'#2a2a2a'}"/><text x="18" y="28" fill="${i==0?'#141414':'#e6e6e6'}">${t}</text><rect x="${i==0?120:110}" y="18" width="${i==0?60:70}" height="9" rx="4.5" fill="${i==0?'#9a9a9a':'#555'}"/></g>`).join('')}
+</g>`,
+prompts:`${dots('p')}<g transform="translate(250 70)" font-family="ui-monospace,Menlo,monospace" font-size="15">
+  <rect width="370" height="250" rx="10" fill="#fff" stroke="#1a1a1a" stroke-opacity=".12"/>
+  <rect width="370" height="34" rx="10" fill="#1a1a1a"/><rect y="24" width="370" height="10" fill="#1a1a1a"/>
+  <circle cx="20" cy="17" r="5" fill="#777"/><circle cx="38" cy="17" r="5" fill="#777"/><circle cx="56" cy="17" r="5" fill="#777"/>
+  <text x="24" y="70" fill="#1a1a1a">{</text>
+  <text x="44" y="100" fill="#1a1a1a">"answer": <tspan fill="#6e6e6e">"grounded"</tspan>,</text>
+  <text x="44" y="130" fill="#1a1a1a">"sources": <tspan fill="#6e6e6e">[ 2 ]</tspan>,</text>
+  <text x="44" y="160" fill="#1a1a1a">"safe": <tspan fill="#6e6e6e">true</tspan>,</text>
+  <text x="44" y="190" fill="#1a1a1a">"valid_json": <tspan fill="#6e6e6e">true</tspan></text>
+  <text x="24" y="220" fill="#1a1a1a">}</text>
+  <g transform="translate(250 196)"><rect width="100" height="34" rx="17" fill="#1a1a1a"/><text x="50" y="22" fill="#fff" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="700" font-size="14">15% → &lt;1%</text></g>
+</g>`,
+credit:`<g transform="translate(300 60)">
+  <path d="M0 0V300H330" stroke="#444" stroke-width="2" fill="none"/>
+  ${Array.from({length:46},(_,i)=>{const a=(i*137.5)%360*Math.PI/180,r=40+(i*53)%130,x=165+Math.cos(a)*r,y=150+Math.sin(a)*r*.75,good=(x*0.9+ (300-y)*0.7)>260;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${good?'#f2f2f2':'none'}" stroke="${good?'none':'#8a8a8a'}" stroke-width="2"/>`}).join('')}
+  <path d="M40 300C120 200 200 140 320 40" stroke="#f2f2f2" stroke-width="2.5" stroke-dasharray="8 7" fill="none"/>
+</g>`,
+analytics:`${dots('n')}<g transform="translate(280 70)" font-family="Libre Franklin,sans-serif">
+  <rect width="340" height="260" rx="10" fill="#fff" stroke="#1a1a1a" stroke-opacity=".12"/>
+  <text x="24" y="40" font-size="13" font-weight="600" fill="#6e6e6e">Feedback by theme</text>
+  ${[['Onboarding',.86],['Pricing',.64],['Speed',.52],['Bugs',.4],['Other',.18]].map(([t,v],i)=>`<g transform="translate(24 ${62+i*36})"><text y="16" font-size="13" fill="#1a1a1a">${t}</text><rect x="94" y="4" width="200" height="14" rx="7" fill="#ececec"/><rect x="94" y="4" width="${200*v}" height="14" rx="7" fill="#1a1a1a" opacity="${1-i*.15}"/></g>`).join('')}
+  <text x="24" y="250" font-size="12" fill="#9a9a9a">Simulated records</text>
+</g>`
+};
+
+/* ---------- cases, straight from the resume ---------- */
+const CASES=[
+ {id:'audit',dark:1,mark:'R',co:'Rungta Ventures',yr:'2026',tag:'Product management',t:'Auditing and road-mapping a pre-launch CA marketplace',role:'AI Product Manager, reporting to the founder. India, 2026 to now.',b:[
+   ['Founder partnership','Own product for a business CA marketplace, leading 3–5 engineers and a designer and briefing the founder.'],
+   ['Product audit','Ran a full-flow product audit, logging 14 confirmed defects with a top-5 severity ranking.'],
+   ['Fundraise roadmap','Built a fundraise-led roadmap, scoring features on investor credibility and demo-ability.']]},
+ {id:'agents',dark:0,mark:'X',co:'100x.bot',yr:'2025',tag:'AI engineering',t:'Autonomous agent workflows for enterprise operations',role:'AI Engineer Intern. Backed by Y Combinator. Remote / hybrid, Jul–Dec 2025.',b:[
+   ['Operations automation','Built and deployed 2,000+ autonomous AI agent workflows for enterprise clients (incl. Salesforce, Finrep), cutting their manual operations load by 40%.'],
+   ['Client delivery','Turned FinTech client requirements into agentic strategies, from scoping to delivery.'],
+   ['Latency optimization','Shipped parallel “k-ahead” decoding, cutting time to first correct decision by 60%.']]},
+ {id:'gtm',dark:1,mark:'X',co:'100x.bot',yr:'2025',tag:'GTM automation',t:'Turning SEO keywords into ready-to-run Google Ads campaigns',role:'AI Engineer Intern. Backed by Y Combinator. Remote / hybrid, Jul–Dec 2025.',b:[
+   ['GTM automation','Automated conversion of 50+ SEO keywords into Google Ads-ready campaign structures.'],
+   ['Measurement','Tracked user events with Google Tag Manager.']]},
+ {id:'prompts',dark:0,mark:'S',co:'Soul AI',yr:'2025',tag:'Prompt engineering',t:'Fewer hallucinations and no broken JSON in production prompts',role:'Prompt Engineer. Remote / hybrid, Feb–May 2025.',b:[
+   ['Prompt optimization','Refined 50+ system prompts to handle complex user queries, improving answer accuracy by 35%.'],
+   ['Hallucination reduction','Ran manual fact-checking and safety testing, adding specific instructions that resolved about 40% of the safety issues found.'],
+   ['Structured output','Updated prompts to enforce valid JSON responses, bringing code parsing errors down from 15% to under 1%.']]},
+ {id:'credit',dark:1,mark:'P',co:'Project',yr:'2024',tag:'Machine learning',t:'Credit score classification for loan default risk',role:'Personal project, Jun–Jul 2024. Python and scikit-learn.',b:[
+   ['Model','Built a predictive credit scoring model in Python and scikit-learn to assess and forecast loan default risk.'],
+   ['Lifecycle','Ran the end-to-end machine learning lifecycle: data cleaning, feature engineering and model selection.']]},
+ {id:'analytics',dark:0,mark:'P',co:'Project',yr:'2025',tag:'Analytics',t:'A product feedback and performance analytics system',role:'Personal project, Aug–Sep 2025.',b:[
+   ['System','Designed and built an end-to-end system to collect, store and analyze 1,000+ simulated user feedback records.'],
+   ['Classification','Segmented feedback with rule-based classification, reducing issue ambiguity by about 40%.'],
+   ['Prioritization','Defined KPIs and a prioritization framework to support data-driven roadmap decisions.']]}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=CASES.map(c=>`<button class="tile${c.dark?'':' l'}" type="button" data-id="${c.id}" aria-label="${c.tag}: ${c.t}. Read more">
+  <svg class="art" viewBox="0 0 680 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true" style="color:${c.dark?'#fff':'#1a1a1a'}">${ART[c.id]}</svg>
+  <span class="top"><span class="mark"><i>${c.mark}</i>${c.co}</span><span class="yr">${c.yr}</span></span>
+  <span class="bot"><span class="tag">${c.tag}</span><h3>${c.t}</h3><span class="go">Read more</span></span>
+</button>`).join('');
+
+/* ---------- case dialog, routed on #case-id ---------- */
+const dlg=document.getElementById('case'),head=document.getElementById('caseHead'),body=document.getElementById('caseBody');
+function openCase(id){const i=CASES.findIndex(c=>c.id==id);if(i<0)return;const c=CASES[i],p=CASES[(i+CASES.length-1)%CASES.length],n=CASES[(i+1)%CASES.length];
+ head.className='dh'+(c.dark?'':' l');
+ head.innerHTML=`<button id="x" type="button" aria-label="Close">×</button><span class="tag">${c.tag}</span><h2 id="caseTitle">${c.t}</h2><p>${c.co==='Project'?'':c.co+'. '}${c.role}</p>`;
+ body.innerHTML=`<ul>${c.b.map(([h,t])=>`<li><b>${h}</b><span>${t}</span></li>`).join('')}</ul><div class="nav"><button type="button" data-go="${p.id}">← ${p.tag}</button><button type="button" data-go="${n.id}">${n.tag} →</button></div>`;
+ if(!dlg.open)dlg.showModal();
+ if(location.hash!=='#case-'+id)history.replaceState(null,'','#case-'+id);
+}
+function closeCase(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#case-'))history.replaceState(null,'','#work')});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='x')closeCase();const g=e.target.closest('[data-go]');if(g)openCase(g.dataset.go)});
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openCase(t.dataset.id)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#case-"]');if(a){e.preventDefault();openCase(a.getAttribute('href').slice(6))}});
+const route=()=>{const h=location.hash;if(h.startsWith('#case-'))openCase(h.slice(6))};
+addEventListener('hashchange',route);route();
+
+/* ---------- "like this one." crowd ---------- */
+const people=[['Founder','58%','-8%'],['Engineers','-2%','34%'],['Designer','70%','52%'],['FinTech client','36%','96%'],['Investors','84%','14%']];
+const intro=document.getElementById('intro'),like=document.getElementById('like');
+document.getElementById('crowd').innerHTML=people.map(([t,x,y],i)=>`<span class="cur" style="--x:${x};--y:${y};--fx:${['20%','-20%','90%','30%','110%'][i]};--fy:${['-60%','60%','90%','160%','-40%'][i]};left:0;top:0;transform-origin:0 0;position:absolute;left:0;top:0"><svg viewBox="0 0 16 16"><path d="M1 1l13 5-6 2-2 6z" fill="currentColor"/></svg><b>${t}</b></span>`).join('');
+/* position cursors relative to the headline box */
+const crowd=document.getElementById('crowd');
+crowd.style.cssText='position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none';
+crowd.querySelectorAll('.cur').forEach(c=>{c.style.left='0';c.style.top='0'});
+function place(){const h=intro.querySelector('h1').getBoundingClientRect(),b=intro.getBoundingClientRect();crowd.style.top=(h.top-b.top)+'px';crowd.style.height=h.height+'px';crowd.style.bottom='auto';
+ crowd.querySelectorAll('.cur').forEach((c,i)=>{const [_,x,y]=people[i];c.style.setProperty('--x',`calc(${parseFloat(x)/100*h.width}px)`);c.style.setProperty('--y',`calc(${parseFloat(y)/100*h.height}px)`)})}
+const ro=new ResizeObserver(place);ro.observe(intro);
+let pinned=false;
+like.addEventListener('mouseenter',()=>intro.classList.add('crowd'));
+like.addEventListener('mouseleave',()=>{if(!pinned)intro.classList.remove('crowd')});
+like.addEventListener('focus',()=>intro.classList.add('crowd'));
+like.addEventListener('blur',()=>{pinned=false;intro.classList.remove('crowd')});
+like.addEventListener('click',()=>{pinned=!pinned;intro.classList.toggle('crowd',pinned)});
+
+/* ---------- theme toggle ---------- */
+const root=document.documentElement;
+try{const s=localStorage.getItem('dhruv-theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').addEventListener('click',()=>{const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=cur==='dark'?'light':'dark';root.dataset.theme=nx;try{localStorage.setItem('dhruv-theme',nx)}catch(e){}});
+
+/* ---------- nav state + copy ---------- */
+const navA=[...document.querySelectorAll('header nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['work','about'].forEach(id=>io.observe(document.getElementById(id)));
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('djdhruv05082003@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='Select to copy'}setTimeout(()=>cp.textContent='Copy',2000)});
+}
+</script>
+</body>
+</html>
